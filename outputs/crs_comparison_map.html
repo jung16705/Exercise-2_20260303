@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2cff0255925871f45ae2e816b6ff46a8 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+</head>
+<body>
+    
+    
+        <h3 align="center" style="font-size:16px"><b>TWD67 vs WGS84 座標系統比較分析</b></h3>
+        
+    
+        <div style="position: fixed; 
+                    bottom: 50px; left: 50px; width: 180px; height: 120px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:12px; padding: 10px">
+        <p style="margin: 5px 0;"><b>座標系統圖例</b></p>
+        <p style="margin: 3px 0;"><i class="fa fa-circle" style="color:blue"></i> TWD67 (當作 WGS84)</p>
+        <p style="margin: 3px 0;"><i class="fa fa-circle" style="color:red"></i> WGS84</p>
+        <p style="margin: 3px 0;"><i class="fa fa-minus" style="color:green"></i> 座標差距連線</p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_2cff0255925871f45ae2e816b6ff46a8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2cff0255925871f45ae2e816b6ff46a8 = L.map(
+                "map_2cff0255925871f45ae2e816b6ff46a8",
+                {
+                    center: [23.8, 121.0],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 7,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_fe1f7ffff2eb371fe312e286a1e7d561 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca target=\"_blank\" href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca target=\"_blank\" href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+            var circle_marker_641587ba375a9a45a7e5decb6043fe67 = L.circleMarker(
+                [25.041, 121.523],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_5efec8421674506e73025ccfee52276f = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_7fc914452f76e7a1eee55575155994c1 = $(`<div id="html_7fc914452f76e7a1eee55575155994c1" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">台北 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>臺北市</p>                     <p style="margin: 3px 0;"><b>座標：</b>25.0410, 121.5230</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_5efec8421674506e73025ccfee52276f.setContent(html_7fc914452f76e7a1eee55575155994c1);
+            
+        
+
+        circle_marker_641587ba375a9a45a7e5decb6043fe67.bindPopup(popup_5efec8421674506e73025ccfee52276f)
+        ;
+
+        
+    
+    
+            var circle_marker_ae0d988e538c4dbbf9ade8d86a26b814 = L.circleMarker(
+                [25.0478, 121.517],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_34bfd7b10e30a320686a07ef4e9f7fe5 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_fa7efdd8d357f7beadffb3afce3bec81 = $(`<div id="html_fa7efdd8d357f7beadffb3afce3bec81" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">台北 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>臺北市</p>                     <p style="margin: 3px 0;"><b>座標：</b>25.0478, 121.5170</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>968.03 公尺</p>                 </div>                 </div>`)[0];
+                popup_34bfd7b10e30a320686a07ef4e9f7fe5.setContent(html_fa7efdd8d357f7beadffb3afce3bec81);
+            
+        
+
+        circle_marker_ae0d988e538c4dbbf9ade8d86a26b814.bindPopup(popup_34bfd7b10e30a320686a07ef4e9f7fe5)
+        ;
+
+        
+    
+    
+            var poly_line_b38852511451786f54aa0a302447caa1 = L.polyline(
+                [[25.041, 121.523], [25.0478, 121.517]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_9e823edf42abf29386a4efc782ee14bf = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_491132a8816643871b9df6485fe2f96d = $(`<div id="html_491132a8816643871b9df6485fe2f96d" style="width: 100.0%; height: 100.0%;">台北 座標差距: 968.03 公尺</div>`)[0];
+                popup_9e823edf42abf29386a4efc782ee14bf.setContent(html_491132a8816643871b9df6485fe2f96d);
+            
+        
+
+        poly_line_b38852511451786f54aa0a302447caa1.bindPopup(popup_9e823edf42abf29386a4efc782ee14bf)
+        ;
+
+        
+    
+    
+            var circle_marker_30e78d6dcf5480d0843074dec49e6a72 = L.circleMarker(
+                [24.9725, 121.543],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_a4bb91fcaf53c7e26c62e24cf4ec618e = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_8bca034ef08e2b0e53bf71d394e6e4f6 = $(`<div id="html_8bca034ef08e2b0e53bf71d394e6e4f6" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">新店 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>新北市</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.9725, 121.5430</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_a4bb91fcaf53c7e26c62e24cf4ec618e.setContent(html_8bca034ef08e2b0e53bf71d394e6e4f6);
+            
+        
+
+        circle_marker_30e78d6dcf5480d0843074dec49e6a72.bindPopup(popup_a4bb91fcaf53c7e26c62e24cf4ec618e)
+        ;
+
+        
+    
+    
+            var circle_marker_f0329e147d466d55a36520a3ea91e971 = L.circleMarker(
+                [24.9795, 121.537],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_809ecb47ba37dad751569c190bddf082 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_c3c1d3f93a225f483b40544fc0108658 = $(`<div id="html_c3c1d3f93a225f483b40544fc0108658" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">新店 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>新北市</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.9795, 121.5370</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>985.7 公尺</p>                 </div>                 </div>`)[0];
+                popup_809ecb47ba37dad751569c190bddf082.setContent(html_c3c1d3f93a225f483b40544fc0108658);
+            
+        
+
+        circle_marker_f0329e147d466d55a36520a3ea91e971.bindPopup(popup_809ecb47ba37dad751569c190bddf082)
+        ;
+
+        
+    
+    
+            var poly_line_650b46094541a3c4d5206e4fa0b67a69 = L.polyline(
+                [[24.9725, 121.543], [24.9795, 121.537]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_ae43ec5b2287e6b25d0858c196a4dc98 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_26d0f5adb968b68034d5ad4ee4a81cbe = $(`<div id="html_26d0f5adb968b68034d5ad4ee4a81cbe" style="width: 100.0%; height: 100.0%;">新店 座標差距: 985.7 公尺</div>`)[0];
+                popup_ae43ec5b2287e6b25d0858c196a4dc98.setContent(html_26d0f5adb968b68034d5ad4ee4a81cbe);
+            
+        
+
+        poly_line_650b46094541a3c4d5206e4fa0b67a69.bindPopup(popup_ae43ec5b2287e6b25d0858c196a4dc98)
+        ;
+
+        
+    
+    
+            var circle_marker_b20071d24733bd4633d3c3f2dada76f2 = L.circleMarker(
+                [25.0058, 121.4689],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_58a499acc14da0b9260adca4d85d81cd = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_ffa7194a8fdf9dc9bc407d16f66d4a2b = $(`<div id="html_ffa7194a8fdf9dc9bc407d16f66d4a2b" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">板橋 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>新北市</p>                     <p style="margin: 3px 0;"><b>座標：</b>25.0058, 121.4689</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_58a499acc14da0b9260adca4d85d81cd.setContent(html_ffa7194a8fdf9dc9bc407d16f66d4a2b);
+            
+        
+
+        circle_marker_b20071d24733bd4633d3c3f2dada76f2.bindPopup(popup_58a499acc14da0b9260adca4d85d81cd)
+        ;
+
+        
+    
+    
+            var circle_marker_293c30d182748f836f3670ff69dae32f = L.circleMarker(
+                [25.0128, 121.4629],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_5938016c0dc836bf20e3035d8572e2f5 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_e09a5cde9e646c77cd95d544a286427d = $(`<div id="html_e09a5cde9e646c77cd95d544a286427d" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">板橋 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>新北市</p>                     <p style="margin: 3px 0;"><b>座標：</b>25.0128, 121.4629</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>985.6 公尺</p>                 </div>                 </div>`)[0];
+                popup_5938016c0dc836bf20e3035d8572e2f5.setContent(html_e09a5cde9e646c77cd95d544a286427d);
+            
+        
+
+        circle_marker_293c30d182748f836f3670ff69dae32f.bindPopup(popup_5938016c0dc836bf20e3035d8572e2f5)
+        ;
+
+        
+    
+    
+            var poly_line_eb5d47bdf847a1041fd6859048beee9f = L.polyline(
+                [[25.0058, 121.4689], [25.0128, 121.4629]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_be5a0dbd48c37946086f70a95ff219d3 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_6192781e7afc1c47692a400b6e839923 = $(`<div id="html_6192781e7afc1c47692a400b6e839923" style="width: 100.0%; height: 100.0%;">板橋 座標差距: 985.6 公尺</div>`)[0];
+                popup_be5a0dbd48c37946086f70a95ff219d3.setContent(html_6192781e7afc1c47692a400b6e839923);
+            
+        
+
+        poly_line_eb5d47bdf847a1041fd6859048beee9f.bindPopup(popup_be5a0dbd48c37946086f70a95ff219d3)
+        ;
+
+        
+    
+    
+            var circle_marker_cb5c27b68eafac3b4f42976a3ee8c091 = L.circleMarker(
+                [24.9866, 121.307],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_e7bae5e40622864a231d383306e5bc43 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_094a39877a233b6be5759ac87afb21e9 = $(`<div id="html_094a39877a233b6be5759ac87afb21e9" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">桃園 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>桃園市</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.9866, 121.3070</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_e7bae5e40622864a231d383306e5bc43.setContent(html_094a39877a233b6be5759ac87afb21e9);
+            
+        
+
+        circle_marker_cb5c27b68eafac3b4f42976a3ee8c091.bindPopup(popup_e7bae5e40622864a231d383306e5bc43)
+        ;
+
+        
+    
+    
+            var circle_marker_d006145041eede6d7bfabef9e056fa37 = L.circleMarker(
+                [24.9936, 121.301],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_00d966d3a99387fd57e3df7168db3dd2 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_b8643b795b0dd1bdfe3fdaa3fd5c0576 = $(`<div id="html_b8643b795b0dd1bdfe3fdaa3fd5c0576" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">桃園 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>桃園市</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.9936, 121.3010</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>985.66 公尺</p>                 </div>                 </div>`)[0];
+                popup_00d966d3a99387fd57e3df7168db3dd2.setContent(html_b8643b795b0dd1bdfe3fdaa3fd5c0576);
+            
+        
+
+        circle_marker_d006145041eede6d7bfabef9e056fa37.bindPopup(popup_00d966d3a99387fd57e3df7168db3dd2)
+        ;
+
+        
+    
+    
+            var poly_line_0955f926c5fa241d81bdb8df01770c9c = L.polyline(
+                [[24.9866, 121.307], [24.9936, 121.301]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_d537991eace905c9a4d2392992de5b4c = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_262f152cda3eb9a5fcb332463ec29431 = $(`<div id="html_262f152cda3eb9a5fcb332463ec29431" style="width: 100.0%; height: 100.0%;">桃園 座標差距: 985.66 公尺</div>`)[0];
+                popup_d537991eace905c9a4d2392992de5b4c.setContent(html_262f152cda3eb9a5fcb332463ec29431);
+            
+        
+
+        poly_line_0955f926c5fa241d81bdb8df01770c9c.bindPopup(popup_d537991eace905c9a4d2392992de5b4c)
+        ;
+
+        
+    
+    
+            var circle_marker_ef68ac87878a1ac22f6cb38eb5f338e1 = L.circleMarker(
+                [24.8068, 120.9735],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_3f190801ed37c97e159cfb4d1e39d751 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_f0ebaaf03640fc06bed723b8a2006c8b = $(`<div id="html_f0ebaaf03640fc06bed723b8a2006c8b" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">新竹 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>新竹市</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.8068, 120.9735</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_3f190801ed37c97e159cfb4d1e39d751.setContent(html_f0ebaaf03640fc06bed723b8a2006c8b);
+            
+        
+
+        circle_marker_ef68ac87878a1ac22f6cb38eb5f338e1.bindPopup(popup_3f190801ed37c97e159cfb4d1e39d751)
+        ;
+
+        
+    
+    
+            var circle_marker_100f3ad96dfb3241a2afaef9e7a0bf61 = L.circleMarker(
+                [24.8138, 120.9675],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_d3e1f4e2bc02669e383d8dd0e8e159fa = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_3ad5123933279b40a14dc7d81bc4d0da = $(`<div id="html_3ad5123933279b40a14dc7d81bc4d0da" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">新竹 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>新竹市</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.8138, 120.9675</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>986.2 公尺</p>                 </div>                 </div>`)[0];
+                popup_d3e1f4e2bc02669e383d8dd0e8e159fa.setContent(html_3ad5123933279b40a14dc7d81bc4d0da);
+            
+        
+
+        circle_marker_100f3ad96dfb3241a2afaef9e7a0bf61.bindPopup(popup_d3e1f4e2bc02669e383d8dd0e8e159fa)
+        ;
+
+        
+    
+    
+            var poly_line_9ad96a9f14398b1c47775c81cb276489 = L.polyline(
+                [[24.8068, 120.9735], [24.8138, 120.9675]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_2044310cca2ce457b1166913241a79d9 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_5cd4f2c88411cace91507c9fbef81601 = $(`<div id="html_5cd4f2c88411cace91507c9fbef81601" style="width: 100.0%; height: 100.0%;">新竹 座標差距: 986.2 公尺</div>`)[0];
+                popup_2044310cca2ce457b1166913241a79d9.setContent(html_5cd4f2c88411cace91507c9fbef81601);
+            
+        
+
+        poly_line_9ad96a9f14398b1c47775c81cb276489.bindPopup(popup_2044310cca2ce457b1166913241a79d9)
+        ;
+
+        
+    
+    
+            var circle_marker_dbde1a950f46cc270f709a714037bd8b = L.circleMarker(
+                [24.1407, 120.6796],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_9c849b15d5e5bb2306feb0443f7ecef7 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_a2d55806e59b31633e2d59ec77d64c89 = $(`<div id="html_a2d55806e59b31633e2d59ec77d64c89" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">台中 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>臺中市</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.1407, 120.6796</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_9c849b15d5e5bb2306feb0443f7ecef7.setContent(html_a2d55806e59b31633e2d59ec77d64c89);
+            
+        
+
+        circle_marker_dbde1a950f46cc270f709a714037bd8b.bindPopup(popup_9c849b15d5e5bb2306feb0443f7ecef7)
+        ;
+
+        
+    
+    
+            var circle_marker_089d5732bbeb87cebd7d8495c4236464 = L.circleMarker(
+                [24.1477, 120.6736],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_a26bff90318395c5f5cbb172ad937a35 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_d6c36edf3a438c2a31ec55bf1793fc1a = $(`<div id="html_d6c36edf3a438c2a31ec55bf1793fc1a" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">台中 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>臺中市</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.1477, 120.6736</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>988.18 公尺</p>                 </div>                 </div>`)[0];
+                popup_a26bff90318395c5f5cbb172ad937a35.setContent(html_d6c36edf3a438c2a31ec55bf1793fc1a);
+            
+        
+
+        circle_marker_089d5732bbeb87cebd7d8495c4236464.bindPopup(popup_a26bff90318395c5f5cbb172ad937a35)
+        ;
+
+        
+    
+    
+            var poly_line_ade9f1967b8995da4e4d9ddfa587b437 = L.polyline(
+                [[24.1407, 120.6796], [24.1477, 120.6736]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_be299fdcca126709e5b2c59fe4202102 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_d8863360ccfb5045b097bea3b4a70a43 = $(`<div id="html_d8863360ccfb5045b097bea3b4a70a43" style="width: 100.0%; height: 100.0%;">台中 座標差距: 988.18 公尺</div>`)[0];
+                popup_be299fdcca126709e5b2c59fe4202102.setContent(html_d8863360ccfb5045b097bea3b4a70a43);
+            
+        
+
+        poly_line_ade9f1967b8995da4e4d9ddfa587b437.bindPopup(popup_be299fdcca126709e5b2c59fe4202102)
+        ;
+
+        
+    
+    
+            var circle_marker_fe795751bd8777c9477b15943abee1bd = L.circleMarker(
+                [23.4731, 120.4551],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_f00302411d1d371bcf61695317423502 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_da64705eb095755f313f2f09a8cb3e68 = $(`<div id="html_da64705eb095755f313f2f09a8cb3e68" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">嘉義 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>嘉義市</p>                     <p style="margin: 3px 0;"><b>座標：</b>23.4731, 120.4551</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_f00302411d1d371bcf61695317423502.setContent(html_da64705eb095755f313f2f09a8cb3e68);
+            
+        
+
+        circle_marker_fe795751bd8777c9477b15943abee1bd.bindPopup(popup_f00302411d1d371bcf61695317423502)
+        ;
+
+        
+    
+    
+            var circle_marker_c923a30fb3f06a92a3511bc007d33d35 = L.circleMarker(
+                [23.4801, 120.4491],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_124283544fb9e1378316338355aad53e = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_40ac1bac94cd46e1b9744e7cd35c51cd = $(`<div id="html_40ac1bac94cd46e1b9744e7cd35c51cd" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">嘉義 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>嘉義市</p>                     <p style="margin: 3px 0;"><b>座標：</b>23.4801, 120.4491</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>990.11 公尺</p>                 </div>                 </div>`)[0];
+                popup_124283544fb9e1378316338355aad53e.setContent(html_40ac1bac94cd46e1b9744e7cd35c51cd);
+            
+        
+
+        circle_marker_c923a30fb3f06a92a3511bc007d33d35.bindPopup(popup_124283544fb9e1378316338355aad53e)
+        ;
+
+        
+    
+    
+            var poly_line_7e2b271e85c9a5316cec7fc217b01dfa = L.polyline(
+                [[23.4731, 120.4551], [23.4801, 120.4491]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_77d09b54e95f78e455a33281b3216688 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_287e8a28b0b3ff8b83d4d4d588a63558 = $(`<div id="html_287e8a28b0b3ff8b83d4d4d588a63558" style="width: 100.0%; height: 100.0%;">嘉義 座標差距: 990.11 公尺</div>`)[0];
+                popup_77d09b54e95f78e455a33281b3216688.setContent(html_287e8a28b0b3ff8b83d4d4d588a63558);
+            
+        
+
+        poly_line_7e2b271e85c9a5316cec7fc217b01dfa.bindPopup(popup_77d09b54e95f78e455a33281b3216688)
+        ;
+
+        
+    
+    
+            var circle_marker_0eeb60d7f4efc44b168ea46dc38d14c7 = L.circleMarker(
+                [22.9929, 120.2329],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_3c109354c11a6e76d733289f3eb3bd7a = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_255947e8b38a7a6104a09dbaff0a36ab = $(`<div id="html_255947e8b38a7a6104a09dbaff0a36ab" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">台南 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>臺南市</p>                     <p style="margin: 3px 0;"><b>座標：</b>22.9929, 120.2329</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_3c109354c11a6e76d733289f3eb3bd7a.setContent(html_255947e8b38a7a6104a09dbaff0a36ab);
+            
+        
+
+        circle_marker_0eeb60d7f4efc44b168ea46dc38d14c7.bindPopup(popup_3c109354c11a6e76d733289f3eb3bd7a)
+        ;
+
+        
+    
+    
+            var circle_marker_3b2ab542482f9311b614cb5a172c2367 = L.circleMarker(
+                [22.9999, 120.2269],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_b11297897444d2f6f40109aedfd88295 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_01f3bddcd0c4d2aa397fe177511f966c = $(`<div id="html_01f3bddcd0c4d2aa397fe177511f966c" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">台南 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>臺南市</p>                     <p style="margin: 3px 0;"><b>座標：</b>22.9999, 120.2269</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>991.48 公尺</p>                 </div>                 </div>`)[0];
+                popup_b11297897444d2f6f40109aedfd88295.setContent(html_01f3bddcd0c4d2aa397fe177511f966c);
+            
+        
+
+        circle_marker_3b2ab542482f9311b614cb5a172c2367.bindPopup(popup_b11297897444d2f6f40109aedfd88295)
+        ;
+
+        
+    
+    
+            var poly_line_6e708cebed824023f87c5d940ce3829c = L.polyline(
+                [[22.9929, 120.2329], [22.9999, 120.2269]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_2af1bc2989c0a24610a9863b54e28911 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_0a5846d8070714c8cf19a3cc9bcb5d95 = $(`<div id="html_0a5846d8070714c8cf19a3cc9bcb5d95" style="width: 100.0%; height: 100.0%;">台南 座標差距: 991.48 公尺</div>`)[0];
+                popup_2af1bc2989c0a24610a9863b54e28911.setContent(html_0a5846d8070714c8cf19a3cc9bcb5d95);
+            
+        
+
+        poly_line_6e708cebed824023f87c5d940ce3829c.bindPopup(popup_2af1bc2989c0a24610a9863b54e28911)
+        ;
+
+        
+    
+    
+            var circle_marker_dc23f26ce5fdb8b2412326982e70239d = L.circleMarker(
+                [22.6203, 120.3074],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_6b8d6ddcd768238e54fd8020409c11c0 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_63697a127877effb2fe89aa1a6178a31 = $(`<div id="html_63697a127877effb2fe89aa1a6178a31" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">高雄 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>高雄市</p>                     <p style="margin: 3px 0;"><b>座標：</b>22.6203, 120.3074</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_6b8d6ddcd768238e54fd8020409c11c0.setContent(html_63697a127877effb2fe89aa1a6178a31);
+            
+        
+
+        circle_marker_dc23f26ce5fdb8b2412326982e70239d.bindPopup(popup_6b8d6ddcd768238e54fd8020409c11c0)
+        ;
+
+        
+    
+    
+            var circle_marker_8e72095ea9d6351aa3f9bb68eafe8239 = L.circleMarker(
+                [22.6273, 120.3014],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_f9db02529790d652aec3a8815be43019 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_029e644dcbbb387343ff219641629147 = $(`<div id="html_029e644dcbbb387343ff219641629147" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">高雄 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>高雄市</p>                     <p style="margin: 3px 0;"><b>座標：</b>22.6273, 120.3014</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>992.52 公尺</p>                 </div>                 </div>`)[0];
+                popup_f9db02529790d652aec3a8815be43019.setContent(html_029e644dcbbb387343ff219641629147);
+            
+        
+
+        circle_marker_8e72095ea9d6351aa3f9bb68eafe8239.bindPopup(popup_f9db02529790d652aec3a8815be43019)
+        ;
+
+        
+    
+    
+            var poly_line_b07529e53425c6bdd14a068c67922fc4 = L.polyline(
+                [[22.6203, 120.3074], [22.6273, 120.3014]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_a3dd0387707c003e69e7f58564fe2b71 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_9fd52e4e771f0db2d1599207de0d323b = $(`<div id="html_9fd52e4e771f0db2d1599207de0d323b" style="width: 100.0%; height: 100.0%;">高雄 座標差距: 992.52 公尺</div>`)[0];
+                popup_a3dd0387707c003e69e7f58564fe2b71.setContent(html_9fd52e4e771f0db2d1599207de0d323b);
+            
+        
+
+        poly_line_b07529e53425c6bdd14a068c67922fc4.bindPopup(popup_a3dd0387707c003e69e7f58564fe2b71)
+        ;
+
+        
+    
+    
+            var circle_marker_d7e94e64b20fc03a26cde3c8520aea62 = L.circleMarker(
+                [24.6847, 121.8058],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_f9be0e43e5486f6ef060bae2ab85ec98 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_3f43163c17c8a25f6590059cd15b2b44 = $(`<div id="html_3f43163c17c8a25f6590059cd15b2b44" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">宜蘭 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>宜蘭縣</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.6847, 121.8058</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_f9be0e43e5486f6ef060bae2ab85ec98.setContent(html_3f43163c17c8a25f6590059cd15b2b44);
+            
+        
+
+        circle_marker_d7e94e64b20fc03a26cde3c8520aea62.bindPopup(popup_f9be0e43e5486f6ef060bae2ab85ec98)
+        ;
+
+        
+    
+    
+            var circle_marker_4e75b00e5a42415ade9d78284e499490 = L.circleMarker(
+                [24.6917, 121.7998],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_e9c933bc354c6a596d67c7b2706d9ac0 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_8d4047566606951f7728c38d2c1c5453 = $(`<div id="html_8d4047566606951f7728c38d2c1c5453" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">宜蘭 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>宜蘭縣</p>                     <p style="margin: 3px 0;"><b>座標：</b>24.6917, 121.7998</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>986.57 公尺</p>                 </div>                 </div>`)[0];
+                popup_e9c933bc354c6a596d67c7b2706d9ac0.setContent(html_8d4047566606951f7728c38d2c1c5453);
+            
+        
+
+        circle_marker_4e75b00e5a42415ade9d78284e499490.bindPopup(popup_e9c933bc354c6a596d67c7b2706d9ac0)
+        ;
+
+        
+    
+    
+            var poly_line_85bd6c6ec2ada0eb18938fc4c99a407f = L.polyline(
+                [[24.6847, 121.8058], [24.6917, 121.7998]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_680278229004fb2c75231dfeb56e9657 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_811dd67a00a4d8708d97943b1e939f4b = $(`<div id="html_811dd67a00a4d8708d97943b1e939f4b" style="width: 100.0%; height: 100.0%;">宜蘭 座標差距: 986.57 公尺</div>`)[0];
+                popup_680278229004fb2c75231dfeb56e9657.setContent(html_811dd67a00a4d8708d97943b1e939f4b);
+            
+        
+
+        poly_line_85bd6c6ec2ada0eb18938fc4c99a407f.bindPopup(popup_680278229004fb2c75231dfeb56e9657)
+        ;
+
+        
+    
+    
+            var circle_marker_ab517d3a9b08680fd1fdbc65db023378 = L.circleMarker(
+                [23.8157, 121.5463],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_35b5953e7bd992b551ecc550e3ee3de3 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_01971031d98b661695d5d3e408505830 = $(`<div id="html_01971031d98b661695d5d3e408505830" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">花蓮 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>花蓮縣</p>                     <p style="margin: 3px 0;"><b>座標：</b>23.8157, 121.5463</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_35b5953e7bd992b551ecc550e3ee3de3.setContent(html_01971031d98b661695d5d3e408505830);
+            
+        
+
+        circle_marker_ab517d3a9b08680fd1fdbc65db023378.bindPopup(popup_35b5953e7bd992b551ecc550e3ee3de3)
+        ;
+
+        
+    
+    
+            var circle_marker_e5fb406c142317b2a2d97e1b3d03f2fb = L.circleMarker(
+                [23.8227, 121.5403],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_cfe9f9156954ce0bd65018e37d759af4 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_257dae5dfb94dca2f249e988c921762d = $(`<div id="html_257dae5dfb94dca2f249e988c921762d" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">花蓮 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>花蓮縣</p>                     <p style="margin: 3px 0;"><b>座標：</b>23.8227, 121.5403</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>989.13 公尺</p>                 </div>                 </div>`)[0];
+                popup_cfe9f9156954ce0bd65018e37d759af4.setContent(html_257dae5dfb94dca2f249e988c921762d);
+            
+        
+
+        circle_marker_e5fb406c142317b2a2d97e1b3d03f2fb.bindPopup(popup_cfe9f9156954ce0bd65018e37d759af4)
+        ;
+
+        
+    
+    
+            var poly_line_abe6914885202131a0ca85661e59aeb0 = L.polyline(
+                [[23.8157, 121.5463], [23.8227, 121.5403]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_0e308e745d4db5fad2f6338d3b01829b = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_71cd4ae580e391638d1f339ffb093f10 = $(`<div id="html_71cd4ae580e391638d1f339ffb093f10" style="width: 100.0%; height: 100.0%;">花蓮 座標差距: 989.13 公尺</div>`)[0];
+                popup_0e308e745d4db5fad2f6338d3b01829b.setContent(html_71cd4ae580e391638d1f339ffb093f10);
+            
+        
+
+        poly_line_abe6914885202131a0ca85661e59aeb0.bindPopup(popup_0e308e745d4db5fad2f6338d3b01829b)
+        ;
+
+        
+    
+    
+            var circle_marker_d1ba68a114070d1a55de73be1d012ec6 = L.circleMarker(
+                [22.749, 121.1669],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_617761e46991c4438fdec053352d3d81 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_ed177953eca0ff341e22da4850b2c944 = $(`<div id="html_ed177953eca0ff341e22da4850b2c944" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: blue;">台東 (TWD67)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>臺東縣</p>                     <p style="margin: 3px 0;"><b>座標：</b>22.7490, 121.1669</p>                     <p style="margin: 3px 0;"><b>座標系：</b>TWD67 (當作 WGS84 顯示)</p>                 </div>                 </div>`)[0];
+                popup_617761e46991c4438fdec053352d3d81.setContent(html_ed177953eca0ff341e22da4850b2c944);
+            
+        
+
+        circle_marker_d1ba68a114070d1a55de73be1d012ec6.bindPopup(popup_617761e46991c4438fdec053352d3d81)
+        ;
+
+        
+    
+    
+            var circle_marker_3b31214d48176da038e152dfb707885b = L.circleMarker(
+                [22.756, 121.1609],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_499fe9dae8838415bf0773ab07af0c2a = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_186496f17f813bc9a5024dc73b8a56b8 = $(`<div id="html_186496f17f813bc9a5024dc73b8a56b8" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: Arial, sans-serif;">                     <h4 style="margin: 5px 0; color: red;">台東 (WGS84)</h4>                     <p style="margin: 3px 0;"><b>縣市：</b>臺東縣</p>                     <p style="margin: 3px 0;"><b>座標：</b>22.7560, 121.1609</p>                     <p style="margin: 3px 0;"><b>座標系：</b>WGS84</p>                     <p style="margin: 3px 0;"><b>距離差距：</b>992.16 公尺</p>                 </div>                 </div>`)[0];
+                popup_499fe9dae8838415bf0773ab07af0c2a.setContent(html_186496f17f813bc9a5024dc73b8a56b8);
+            
+        
+
+        circle_marker_3b31214d48176da038e152dfb707885b.bindPopup(popup_499fe9dae8838415bf0773ab07af0c2a)
+        ;
+
+        
+    
+    
+            var poly_line_735eed704799ff72f377a347c476a680 = L.polyline(
+                [[22.749, 121.1669], [22.756, 121.1609]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_2cff0255925871f45ae2e816b6ff46a8);
+        
+    
+        var popup_dfe754cb3b2cf6b0d0f350790226b031 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_2d2c51a8eac74c023029db7360c4482f = $(`<div id="html_2d2c51a8eac74c023029db7360c4482f" style="width: 100.0%; height: 100.0%;">台東 座標差距: 992.16 公尺</div>`)[0];
+                popup_dfe754cb3b2cf6b0d0f350790226b031.setContent(html_2d2c51a8eac74c023029db7360c4482f);
+            
+        
+
+        poly_line_735eed704799ff72f377a347c476a680.bindPopup(popup_dfe754cb3b2cf6b0d0f350790226b031)
+        ;
+
+        
+    
+</script>
+</html>
